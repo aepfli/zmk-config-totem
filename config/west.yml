@@ -1,7 +1,6 @@
 manifest:
   defaults:
     remote: urob
-    revision: v0.2 # Pin everything to v0.2
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
@@ -10,39 +9,35 @@ manifest:
     - name: englmaxi
       url-base: https://github.com/englmaxi
   projects:
-    - name: zmk-dongle-display
-      remote: englmaxi
-      revision: main
     - name: zmk
       remote: zmkfirmware
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8 # main
       import: app/west.yml
+
+    - name: zmk-dongle-display
+      remote: englmaxi
+      revision: 2bb333f87136d33e94a49d86236ed9ec254a8060 # main
 
     # ZMK modules
     - name: zmk-adaptive-key
+      remote: urob
+      revision: e987227d625e8863343baf16bd11ff90310482a5 # main
       path: modules/zmk/adaptive-key
     - name: zmk-auto-layer
+      remote: urob
+      revision: b50d514219c5ad61198f9a8be137c59d0674b11c # main
       path: modules/zmk/auto-layer
     - name: zmk-helpers
+      remote: urob
+      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98 # main
       path: modules/zmk/helpers
     - name: zmk-leader-key
+      remote: urob
+      revision: 4745294d5f2bc12bbdf91471dd85bfbdbb35c47d # main
       path: modules/zmk/leader-key
     - name: zmk-tri-state
+      remote: urob
+      revision: c08969627245adeddbcdb6dfc1a4c167c04160e2 # main
       path: modules/zmk/tri-state
-
-     # Temporarily overload Zephyr until
-    # https://github.com/zmkfirmware/zephyr/pull/40 is merged.
-    - name: zephyr
-      revision: v3.5.0+zmk-fixes
-      clone-depth: 1
-      import:
-        # Only enable most commonly used boards. For less common hardware one
-        # may need to enable additional modules.
-        name-allowlist:
-          - cmsis
-          - hal_nordic
-          - hal_rpi_pico
-          - hal_stm32
-          - lvgl
-          - tinycrypt
   self:
     path: config

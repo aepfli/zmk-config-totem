@@ -7,7 +7,7 @@ Removing that line would make kanata grab every keyboard, including the Totem.
 ## What is mirrored
 
 - Home row mods (GACS) with the opposite-hand trigger, like the positional hold-taps in `config/base.keymap`.
-- Combos from `config/combos.dtsi` (as on `feat/update_urob`): F+J caps word, X+C copy/cut, C+V paste, Z+X undo, V+B redo, Q+W Esc, U+I and O+' Enter, S+D+F and J+K+L Enter, and on the coding layer X+C `<` and C+V `>`.
+- Combos from `config/combos.dtsi` (as on `master` since #7): F+J caps word, X+C copy/cut, C+V paste, Z+X undo, V+B redo, Q+W Esc, U+I and O+' Enter, S+D+F and J+K+L Enter, and on the coding layer X+C `<` and C+V `>`.
 - Both symbol layers: hold left Alt for the writing layer, right Alt for the coding layer.
 - Base layer tweaks: `'` sits where P was, P moves to the right pinky home key (with the GUI home row mod).
 - Shifted punctuation: shift `,` gives `;`, shift `.` gives `:`, `?` with shift gives `!`, ctrl+shift on `,` and `.` gives `<` and `>`, ctrl on `'` gives a backtick.

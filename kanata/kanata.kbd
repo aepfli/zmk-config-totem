@@ -60,7 +60,7 @@
   sqt (fork ' (unmod (lctl rctl) grv) (lctl rctl))                               ;; ' | shift: " | ctrl: `
 )
 
-;; Combos (Totem feat/update_urob combos.dtsi)
+;; Combos (Totem config/combos.dtsi)
 (defchordsv2
   (f j) @cw  50 all-released (sym-write sym-code)
   (x c) @xc  50 all-released (sym-write)   ;; base: copy/cut | coding layer: <

@@ -26,11 +26,20 @@ I wanted to create a more rolling motion from outward to inward, also like sunak
 
 > **Note** I am still exploring the coding part, and this might be subject to be changed.
 
+## Laptop keyboard (kanata)
+
+The `kanata/` folder ports the home row mods, combos and symbol layers to a laptop keyboard.
+See [kanata/README.md](kanata/README.md).
+
 ## To-do's
 
 - improvement to shortcut layer, and rethinking how to access it
 
 ## Changelog
+
+### 2026-12-12
+
+- adding a kanata config for the laptop keyboard (home row mods, combos, symbol layers)
 
 ### 2024-06-08
                         

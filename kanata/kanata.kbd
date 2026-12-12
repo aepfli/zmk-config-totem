@@ -1,0 +1,84 @@
+;; Built-in Framework keyboard, mirroring aepfli/zmk-config-totem (base.keymap + combos.dtsi).
+;; Only the internal keyboard is grabbed: external boards (Totem, Dasbob) do their own thing.
+;; Emergency exit: lctl + spc + esc
+
+(defcfg
+  linux-dev /dev/input/by-path/platform-i8042-serio-0-event-kbd
+  process-unmapped-keys yes
+  concurrent-tap-hold yes
+  ;; like the Totem's require-prior-idle: no combos while typing fast
+  chords-v2-min-idle 150
+)
+
+(defsrc
+  q    w    e    r    t    y    u    i    o    p
+  a    s    d    f    g    h    j    k    l    ;
+  z    x    c    v    b    n    m    ,    .    /
+  lalt ralt
+)
+
+(defvar
+  ;; Totem uses 280 ms; lower this if mods feel sluggish on the flat keyboard
+  t 280
+  left  (q w e r t a s d f g z x c v b)
+  right (y u i o p h j k l ; n m , . /)
+)
+
+(defalias
+  ;; Home row mods: same-hand key -> tap; opposite-hand press+release -> hold
+  a (tap-hold-release-keys $t $t a lmet $left)
+  s (tap-hold-release-keys $t $t s lalt $left)
+  d (tap-hold-release-keys $t $t d lctl $left)
+  f (tap-hold-release-keys $t $t f lsft $left)
+  j (tap-hold-release-keys $t $t j rsft $right)
+  k (tap-hold-release-keys $t $t k rctl $right)
+  l (tap-hold-release-keys $t $t l lalt $right)
+  ; (tap-hold-release-keys $t $t ; rmet $right)
+
+  ;; Thumb layer keys: hold = symbol layer, tap = the Alt key as before
+  wrt (tap-hold-press 200 200 lalt (layer-while-held sym-write))
+  cod (tap-hold-press 200 200 ralt (layer-while-held sym-code))
+
+  ;; Sticky mods (ZMK &sk) for the symbol layers
+  osg (one-shot 900 lmet)
+  osa (one-shot 900 lalt)
+  osc (one-shot 900 lctl)
+  oss (one-shot 900 lsft)
+
+  ;; Tap dances (Totem copy_cut / paste_q)
+  cpy (tap-dance 200 (C-ins C-x))   ;; tap: copy   | double-tap: cut
+  pst (tap-dance 200 (C-v A-S-v))   ;; tap: paste  | double-tap: alt+shift+v
+  cw  (caps-word 2000)
+)
+
+;; Combos (Totem combos.dtsi), base layer only
+(defchordsv2
+  (f j) @cw  50 all-released (sym-write sym-code)
+  (x c) @cpy 50 all-released (sym-write sym-code)
+  (c v) @pst 50 all-released (sym-write sym-code)
+  (z x) C-z  50 all-released (sym-write sym-code)
+  (v b) C-y  50 all-released (sym-write sym-code)
+)
+
+(deflayer base
+  q    w    e    r    t    y    u    i    o    p
+  @a   @s   @d   @f   g    h    @j   @k   @l   @;
+  z    x    c    v    b    n    m    ,    .    /
+  @wrt @cod
+)
+
+;; Writing symbols (Totem sym_type): left thumb, symbols on the right hand
+(deflayer sym-write
+  _    _    _    _    _    S-min =    S-3  S-5  grv
+  @osg @osa @osc @oss _    min   S-=  S-2  S-7  /
+  _    _    _    _    _    S-grv S-8  S-6  S-\  \
+  _    _
+)
+
+;; Coding symbols (Totem sym_code): right thumb, symbols on the left hand
+(deflayer sym-code
+  S-4  S-[  S-7  S-]  S-;  _    _    _    _    _
+  S-1  S-9  =    S-0  S-/  bspc @oss @osc @osa @osg
+  /    [    min  ]    ;    del  _    _    _    _
+  _    _
+)

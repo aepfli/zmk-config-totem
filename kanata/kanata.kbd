@@ -50,6 +50,8 @@
   cpy (tap-dance 200 (C-ins C-x))   ;; tap: copy   | double-tap: cut
   pst (tap-dance 200 (C-v A-S-v))   ;; tap: paste  | double-tap: alt+shift+v
   cw  (caps-word 2000)
+  xc  (switch ((layer sym-code)) S-, break () @cpy break)
+  cv  (switch ((layer sym-code)) S-. break () @pst break)
 
   ;; Mod-morphs (Totem comma_morph / dot_morph / qexcl / sqt_morph)
   cma (fork , (fork (unshift ;) (unmod (lctl rctl) ,) (lctl rctl)) (lsft rsft))  ;; , | shift: ; | ctrl+shift: <
@@ -58,13 +60,19 @@
   sqt (fork ' (unmod (lctl rctl) grv) (lctl rctl))                               ;; ' | shift: " | ctrl: `
 )
 
-;; Combos (Totem combos.dtsi), base layer only
+;; Combos (Totem feat/update_urob combos.dtsi)
 (defchordsv2
   (f j) @cw  50 all-released (sym-write sym-code)
-  (x c) @cpy 50 all-released (sym-write sym-code)
-  (c v) @pst 50 all-released (sym-write sym-code)
+  (x c) @xc  50 all-released (sym-write)   ;; base: copy/cut | coding layer: <
+  (c v) @cv  50 all-released (sym-write)   ;; base: paste    | coding layer: >
   (z x) C-z  50 all-released (sym-write sym-code)
   (v b) C-y  50 all-released (sym-write sym-code)
+  (u i) ret  50 all-released ()
+  (o p) ret  50 all-released ()   ;; the key labelled P types ' (Totem layout)
+  (q w) esc  50 all-released ()
+  ;; 3-key home row Enter (Totem feat/mc-layer combos.dtsi)
+  (s d f) ret 50 all-released ()
+  (j k l) ret 50 all-released ()
 )
 
 (deflayer base

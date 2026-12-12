@@ -8,7 +8,7 @@ Removing that line would make kanata grab every keyboard, including the Totem.
 
 - Home row mods (GACS) with the opposite-hand trigger, like the positional hold-taps in `config/base.keymap`.
 - Combos from `config/combos.dtsi` (as on `master` since #7): F+J caps word, X+C copy, C+V paste (Omarchy's universal Super+C / Super+V, so they work in terminals too), X+C+V Omarchy clipboard manager, Z+X+C cut (Super+X), Z+X undo, V+B redo, Q+W Esc, U+I and O+' Enter, S+D+F and J+K+L Enter, and on the coding layer X+C `<` and C+V `>`.
-- Both symbol layers: hold left Alt for the writing layer, right Alt for the coding layer.
+- Both symbol layers: hold left Alt for the writing layer, right Alt for the coding layer. Tapped, left Alt is Tab and right Alt is Backspace.
 - Base layer tweaks: `'` sits where P was, P moves to the right pinky home key (with the GUI home row mod).
 - Shifted punctuation: shift `,` gives `;`, shift `.` gives `:`, `?` with shift gives `!`, ctrl+shift on `,` and `.` gives `<` and `>`, ctrl on `'` gives a backtick.
 

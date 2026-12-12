@@ -6,7 +6,7 @@ layers:
     - [Q, W, E, R, T, Y, U, I, O, {t: "'", s: '"', h: "ctrl: `"}]
     - [{t: A, h: GUI}, {t: S, h: ALT}, {t: D, h: CTRL}, {t: F, h: SHIFT}, G, H, {t: J, h: SHIFT}, {t: K, h: CTRL}, {t: L, h: ALT}, {t: P, h: GUI}]
     - [Z, X, C, V, B, N, M, {t: ",", s: ";", h: "c+s: <"}, {t: ".", s: ":", h: "c+s: >"}, {t: "?", s: "!"}]
-    - [{t: L-Alt, h: write}, {t: R-Alt, h: code}]
+    - [{t: Tab, h: write}, {t: BSPC, h: code}]
   write:
     - ['', '', '', '', '', _, '=', '#', '%', '`']
     - [{t: GUI, h: sticky}, {t: ALT, h: sticky}, {t: CTRL, h: sticky}, {t: SHIFT, h: sticky}, '', '-', '+', '@', '&', /]

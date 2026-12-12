@@ -36,9 +36,11 @@
   ;; right pinky home is P (Totem layout), so ; moves to the comma key's shift
   p (tap-hold-release-keys $t $t p rmet $right)
 
-  ;; Thumb layer keys: hold = symbol layer, tap = the Alt key as before
-  wrt (tap-hold-press 200 200 lalt (layer-while-held sym-write))
-  cod (tap-hold-press 200 200 ralt (layer-while-held sym-code))
+  ;; Thumb layer keys: hold = symbol layer, tap = Tab (left) / Backspace (right, like the Totem).
+  ;; tap-hold-release: the layer only activates when another key is pressed and released while
+  ;; holding, so rolling Backspace into the next letter stays a tap.
+  wrt (tap-hold-release 200 200 tab (layer-while-held sym-write))
+  cod (tap-hold-release 200 200 bspc (layer-while-held sym-code))
 
   ;; Sticky mods (ZMK &sk) for the symbol layers
   osg (one-shot 900 lmet)

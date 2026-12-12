@@ -13,7 +13,6 @@
 #define NUM     4
 #define FN      5
 #define IDEA    6
-#define MOUSE   7
 
 #define XXXX &none
 #define ____ &trans
@@ -58,7 +57,6 @@ MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
 
 /* Combos, leader key sequences */
 
-#include "mouse.dtsi"
 #include "combos.dtsi"  // requires layer aliases
 #include "extra_keys.h"
 
@@ -92,7 +90,7 @@ ZMK_HOLD_TAP(mt_end, bindings = <&masked_end>, <&kp>; MT_CORE)
 MASK_MODS(masked_home, (MOD_LCTL), &kp HOME)
 MASK_MODS(masked_end,  (MOD_LCTL), &kp END)
 
-/* Caps-word, num-word and smart-mouse */
+/* Caps-word and num-word */
 
 // tap: sticky-shift | shift + tap/ double-tap: caps-word | hold: shift
 ZMK_BEHAVIOR(smart_shft, mod_morph,
@@ -217,16 +215,9 @@ ZMK_HOLD_TAP(mo_tog,
     require-prior-idle-ms = <100>;
 )
 
-ZMK_HOLD_TAP(repmo,
-    tapping-term-ms = <200>;
-    quick-tap-ms = <QUICK_TAP_MS>;
-    bindings = <&mo>, <&key_repeat>;
-    require-prior-idle-ms = <100>;
-)
-
 ZMK_UNICODE_SINGLE(eur, N2, N0, A, C)
 
-#define T_R_LFT &repmo MOUSE 0
+#define T_R_LFT &key_repeat
 #define T_R_MID &lt NAV TAB
 #define T_R_RGT &lt_spc SYMT 0
 #define T_L_LFT &lt_bs SYMC 0

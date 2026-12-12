@@ -1,7 +1,9 @@
 
 # My ZMK config
 
-![my layout](/docs/images/totem.svg)
+![my layout](/keymap-drawer/totem.svg)
+
+The drawings are generated automatically with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) on every push to master.
 
 ## General considerations
 
@@ -62,3 +64,5 @@ My version is the Bluetooth version, assembled and provided by http://keep.suppl
 Additionally, I am using a third SEEED XIAO BLE as a dongle.
 
 ### DASBOB
+
+![DASBOB layout](/keymap-drawer/dasbob.svg)

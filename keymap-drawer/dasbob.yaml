@@ -1,0 +1,296 @@
+layout: {zmk_keyboard: dasbob}
+layers:
+  base:
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - {t: '''', s: '`'}
+  - {t: A, h: LGUI}
+  - {t: S, h: LALT}
+  - {t: D, h: LCTRL}
+  - {t: F, h: LSHFT}
+  - G
+  - H
+  - {t: J, h: RSHFT}
+  - {t: K, h: LCTRL}
+  - {t: L, h: LALT}
+  - {t: P, h: LGUI}
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - {t: ',', s: ;}
+  - {t: ., s: ':'}
+  - {t: '?', s: '!'}
+  - {t: Repeat, h: Mouse}
+  - {t: TAB, h: nav}
+  - {t: SPACE, h: sym_type, s: '&dot_spc'}
+  - {t: BSPC, h: sym_code}
+  - {t: DEL, h: idea}
+  - {t: NumWord, h: numblock}
+  sym_type:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - _
+  - '='
+  - '#'
+  - '%'
+  - '`'
+  - {t: LGUI, h: sticky}
+  - {t: LALT, h: sticky}
+  - {t: LCTRL, h: sticky}
+  - {t: LSHFT, h: sticky}
+  - {t: ▽, type: trans}
+  - '-'
+  - +
+  - '@'
+  - '&'
+  - /
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '~'
+  - '*'
+  - ^
+  - '|'
+  - \
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  nav:
+  - {t: Gui+Sft+Q, h: Gui+Alt+Q}
+  - {t: ▽, type: trans}
+  - Sft+TAB
+  - Alt+Tab
+  - {t: Gui+Ctl+A, h: Gui+Ctl+M}
+  - PG UP
+  - {t: BSPC, h: Ctl+BSPC}
+  - {t: UP, h: Ctl+HOME}
+  - {t: DEL, h: Ctl+DEL}
+  - PSCRN
+  - {t: LGUI, h: sticky}
+  - {t: LALT, h: sticky}
+  - {t: LCTRL, h: sticky}
+  - {t: LSHFT, h: sticky}
+  - {t: Gui+Sft+F, h: Gui+F}
+  - PG DN
+  - {t: LEFT, h: HOME}
+  - {t: DOWN, h: Ctl+END}
+  - {t: RIGHT, h: END}
+  - {t: ▽, type: trans}
+  - '&i3_1'
+  - '&i3_2'
+  - '&i3_3'
+  - '&i3_4'
+  - '&i3_5'
+  - INS
+  - TAB
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - Gui+SPACE
+  - Gui+RET
+  - Gui+BSPC
+  sym_code:
+  - {t: $, s: ^}
+  - '{'
+  - {t: '&', s: '|'}
+  - '}'
+  - {t: ':', s: .}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '!', s: '~'}
+  - (
+  - '='
+  - )
+  - {t: '?', s: '*'}
+  - BSPC
+  - {t: RSHFT, h: sticky}
+  - {t: RCTRL, h: sticky}
+  - {t: RALT, h: sticky}
+  - {t: RGUI, h: sticky}
+  - {t: /, s: \}
+  - '['
+  - '-'
+  - ']'
+  - {t: ;, s: ','}
+  - DELETE
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '''', s: '`'}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  numblock:
+  - ':'
+  - '7'
+  - '8'
+  - '9'
+  - {t: '*', s: /}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '4'
+  - '5'
+  - '6'
+  - {t: +, s: '-'}
+  - {t: ▽, type: trans}
+  - {t: RSHFT, h: sticky}
+  - {t: RCTRL, h: sticky}
+  - {t: RALT, h: sticky}
+  - {t: RGUI, h: sticky}
+  - {t: ▽, type: trans}
+  - '1'
+  - '2'
+  - '3'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '0'
+  - .
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  numf:
+  - {t: ▽, type: trans}
+  - F7
+  - F8
+  - F9
+  - F10
+  - BT CLR
+  - BT PRV
+  - BT NXT
+  - {t: ▽, type: trans}
+  - OUT TOG
+  - {t: ▽, type: trans}
+  - F4
+  - F5
+  - F6
+  - F11
+  - {t: ▽, type: trans}
+  - {t: RSHFT, h: sticky}
+  - {t: RCTRL, h: sticky}
+  - {t: RALT, h: sticky}
+  - {t: RGUI, h: sticky}
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F12
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '&bootloader'
+  - '&sys_reset'
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  idea:
+  - F2
+  - {t: ▽, type: trans}
+  - Sft+F6
+  - Sft+Alt+7
+  - {t: Ctl+Sft+F10, h: Ctl+F5}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Sft+Ctl+A
+  - Ctl+N
+  - {t: ▽, type: trans}
+  - Alt+INS
+  - {t: Meh+T, h: Sft+Ctl+T}
+  - {t: ▽, type: trans}
+  - {t: RSHFT, h: sticky}
+  - {t: RCTRL, h: sticky}
+  - {t: RALT, h: sticky}
+  - {t: RGUI, h: sticky}
+  - Alt+Ctl+M
+  - Alt+Ctl+P
+  - Alt+Ctl+C
+  - Alt+Ctl+V
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+combos:
+- p: [23, 22]
+  k: '>'
+  l: [sym_code]
+- p: [22, 21]
+  k: <
+  l: [sym_code]
+- p: [0, 1]
+  k: ESC
+- p: [9, 8]
+  k: ENTER
+- p: [6, 7]
+  k: ENTER
+- p: [16, 17, 18]
+  k: ENTER
+- p: [13, 12, 11]
+  k: ENTER
+- p: [13, 16]
+  k: '&caps_word'
+  l: [base]
+- p: [32, 33]
+  k: Gui+Alt+X
+  l: [base]
+- p: [23, 22]
+  k: '&paste_q'
+  l: [base]
+- p: [22, 21]
+  k: '&copy_cut'
+  l: [base]
+- p: [21, 20]
+  k: Ctl+Z
+  l: [base]
+- p: [24, 23]
+  k: Ctl+Y
+  l: [base]

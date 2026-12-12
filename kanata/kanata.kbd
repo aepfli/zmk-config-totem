@@ -48,7 +48,7 @@
 
   ;; Tap dances (Totem copy_cut / paste_q)
   cpy (tap-dance 200 (C-ins C-x))   ;; tap: copy   | double-tap: cut
-  pst (tap-dance 200 (C-v A-S-v))   ;; tap: paste  | double-tap: alt+shift+v
+  pst (tap-dance 200 (C-v M-C-v))   ;; tap: paste  | double-tap: clipboard manager (Omarchy: Super+Ctrl+V)
   cw  (caps-word 2000)
   xc  (switch ((layer sym-code)) S-, break () @cpy break)
   cv  (switch ((layer sym-code)) S-. break () @pst break)

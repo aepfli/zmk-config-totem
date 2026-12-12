@@ -322,7 +322,9 @@ path.combo {
 <path d="M186,169 h-25 a6.0,6.0 0 0 1 -6.0,-6.0 v-4" class="combo"/>
 <path d="M186,169 h25 a6.0,6.0 0 0 0 6.0,-6.0 v-4" class="combo"/>
 <rect rx="6" ry="6" x="171" y="158" width="30" height="22" class="combo"/>
-<text x="186" y="169" class="combo tap">Paste</text>
+<text x="186" y="169" class="combo tap">
+<tspan x="186" dy="-0.6em">Paste/</tspan><tspan x="186" dy="1.2em">Clip</tspan>
+</text>
 </g>
 <g class="combo combopos-9">
 <path d="M248,169 h-25 a6.0,6.0 0 0 1 -6.0,-6.0 v-4" class="combo"/>

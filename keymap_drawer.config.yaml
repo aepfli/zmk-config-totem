@@ -5,7 +5,6 @@ parse_config:
     - modules/zmk/helpers/include
   # Layer indices are only known after preprocessing, so label these hold-taps by hand.
   raw_binding_map:
-    "&repmo 7 0": {t: Repeat, h: Mouse}
     "&lt_bs 3 0": {t: BSPC, h: sym_code}
     "&lt_del 6 0": {t: DEL, h: idea}
     "&smart_num 4 0": {t: NumWord, h: numblock}

@@ -46,10 +46,11 @@
   osc (one-shot 900 lctl)
   oss (one-shot 900 lsft)
 
-  ;; Tap dances (Totem copy_cut / paste_q)
-  cpy (tap-dance 400 (C-ins C-x))   ;; tap: copy   | double-tap: cut
-  pst (tap-dance 400 (C-v M-C-v))   ;; tap: paste  | double-tap: clipboard manager (Omarchy: Super+Ctrl+V)
-  ;; combo tap dances use 400 ms: chords need 150 ms idle first, so 200 ms left only a 50 ms window
+  ;; Copy / paste combos. The Totem's double-tap variants (cut, clipboard manager) don't work
+  ;; inside kanata chords: every chord press starts a fresh tap-dance. X+C+V opens the clipboard
+  ;; manager instead (Omarchy: Super+Ctrl+V); cut is Ctrl+X via the D home row mod.
+  cpy C-ins
+  pst C-v
   cw  (caps-word 2000)
   xc  (switch ((layer sym-code)) S-, break () @cpy break)
   cv  (switch ((layer sym-code)) S-. break () @pst break)
@@ -64,8 +65,9 @@
 ;; Combos (Totem config/combos.dtsi)
 (defchordsv2
   (f j) @cw  50 all-released (sym-write sym-code)
-  (x c) @xc  50 all-released (sym-write)   ;; base: copy/cut | coding layer: <
+  (x c) @xc  50 all-released (sym-write)   ;; base: copy     | coding layer: <
   (c v) @cv  50 all-released (sym-write)   ;; base: paste    | coding layer: >
+  (x c v) M-C-v 50 all-released (sym-write sym-code)   ;; Omarchy clipboard manager
   (z x) C-z  50 all-released (sym-write sym-code)
   (v b) C-y  50 all-released (sym-write sym-code)
   (u i) ret  50 all-released ()

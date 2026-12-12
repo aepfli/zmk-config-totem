@@ -25,8 +25,9 @@ combos:
   - {p: [16, 17, 18], k: Enter, l: [base]}
   - {p: [13, 16], k: CapsWord, l: [base], a: bottom}
   - {p: [20, 21], k: Undo, l: [base], a: bottom}
-  - {p: [21, 22], k: "Copy/Cut", l: [base], a: bottom}
-  - {p: [22, 23], k: "Paste/Clip", l: [base], a: bottom}
+  - {p: [21, 22], k: "Copy", l: [base], a: bottom}
+  - {p: [22, 23], k: "Paste", l: [base], a: bottom}
   - {p: [23, 24], k: Redo, l: [base], a: bottom}
   - {p: [22, 23], k: '>', l: [code], a: bottom}
   - {p: [21, 22], k: '<', l: [code], a: bottom}
+  - {p: [21, 22, 23], k: Clipboard, l: [base]}

@@ -20,7 +20,7 @@
 #define QUICK_TAP_MS 175
 
 &sk {  // sticky-key config
-    release-after-ms = <900>;  // release after 0.6s
+    release-after-ms = <900>;  // release after 0.9s
     quick-release;             // no double capitalization when rolling keys
 };
 
@@ -49,11 +49,6 @@
 
 MAKE_HRM(hml, &kp, &kp, KEYS_R THUMBS) // Left-hand HRMs.
 MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
-
-// Hack: Make HRM combos tap-only (cf, ZMK issue #544).
-#define ZMK_COMBO_8(NAME, TAP, POS, LAYERS, COMBO_MS, IDLE_MS, HOLD, SIDE)     \
-  MAKE_HRM(hm_combo_##NAME, &kp, TAP, SIDE THUMBS)                             \
-  ZMK_COMBO_6(NAME, &hm_combo_##NAME HOLD 0, POS, LAYERS, COMBO_MS, IDLE_MS)
 
 /* Combos, leader key sequences */
 
@@ -92,17 +87,11 @@ MASK_MODS(masked_end,  (MOD_LCTL), &kp END)
 
 /* Caps-word and num-word */
 
-// tap: sticky-shift | shift + tap/ double-tap: caps-word | hold: shift
-ZMK_BEHAVIOR(smart_shft, mod_morph,
-    bindings = <&sk LSHFT>, <&caps_word>;
-    mods = <(MOD_LSFT)>;
-)
 &caps_word {  // mods deactivate caps-word, requires PR #1451
     /delete-property/ ignore-modifiers;
 };
 
 // tap: num-word | double-tap: sticky num-layer | hold: num-layer
-#define SMART_NUM &smart_num NUM 0
 #define SMART_NUM &smart_num NUM 0
 ZMK_HOLD_TAP(smart_num, bindings = <&mo>, <&num_dance>; flavor = "balanced";
              tapping-term-ms = <200>; quick-tap-ms = <QUICK_TAP_MS>;)
@@ -218,12 +207,13 @@ ZMK_HOLD_TAP(mo_tog,
 
 ZMK_UNICODE_SINGLE(eur, N2, N0, A, C)
 
-#define T_R_LFT &key_repeat
-#define T_R_MID &lt NAV TAB
-#define T_R_RGT &lt_spc SYMT 0
-#define T_L_LFT &lt_bs SYMC 0
-#define T_L_MID &lt_del IDEA 0
-#define T_L_RGT SMART_NUM
+// Thumb keys, named by side (TL = left thumb, TR = right thumb), outer to inner.
+#define TL_OUT  &key_repeat
+#define TL_MID  &lt NAV TAB
+#define TL_IN   &lt_spc SYMT 0
+#define TR_IN   &lt_bs SYMC 0
+#define TR_MID  &lt_del IDEA 0
+#define TR_OUT  SMART_NUM
 
 ZMK_LAYER(base,
 //╭──────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭──────╮
@@ -233,7 +223,7 @@ ZMK_LAYER(base,
 //├──────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├──────┤
     X_LB     &kp Z         &kp X         &kp C         &kp V         &kp B           &kp N         &kp M         &comma_morph  &dot_morph    &qexcl          X_RB
 //├──────┤ ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯ ├──────┤
-                                         T_R_LFT       T_R_MID       T_R_RGT         T_L_LFT      T_L_MID       T_L_RGT                                          
+                                         TL_OUT        TL_MID        TL_IN           TR_IN         TR_MID        TR_OUT                                          
 //╰──────╯                             ╰─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────╯                             ╰──────╯
 )
 

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Switch the laptop keyboard between my layout (kanata running) and a plain keyboard.
+# Bound to Super+Shift+K in Hyprland; shows the Omarchy OSD when it switches.
+set -euo pipefail
+
+osd() { command -v omarchy >/dev/null && omarchy osd -i keyboard -m "$1" -d 1500 || notify-send "Keyboard" "$1"; }
+
+if systemctl --user is-active --quiet kanata; then
+  systemctl --user stop kanata
+  osd "Normal keyboard"
+else
+  systemctl --user start kanata
+  osd "My layout"
+fi

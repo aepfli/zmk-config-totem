@@ -15,6 +15,8 @@ sudo udevadm trigger
 
 mkdir -p ~/.config/kanata ~/.config/systemd/user
 ln -sfn "$here/kanata.kbd" ~/.config/kanata/kanata.kbd
+mkdir -p ~/.local/bin
+ln -sfn "$here/kanata-toggle" ~/.local/bin/kanata-toggle
 cp "$here/kanata.service" ~/.config/systemd/user/kanata.service  # systemd ignores units symlinked from outside
 
 kanata --cfg ~/.config/kanata/kanata.kbd --check

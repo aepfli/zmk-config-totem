@@ -31,6 +31,18 @@ sudo setfacl -m u:$USER:rw /dev/uinput /dev/input/by-path/platform-i8042-serio-0
 systemctl --user restart kanata
 ```
 
+## Guest mode
+
+`kanata-toggle` switches between my layout and a plain keyboard by stopping or starting the kanata service, and shows the Omarchy OSD.
+I bind it in `~/.config/hypr/bindings.lua`:
+
+```lua
+o.bind("SUPER + SHIFT + K", "Toggle my keyboard layout", "~/.local/bin/kanata-toggle")
+```
+
+`install.sh` symlinks the script to `~/.local/bin/kanata-toggle`.
+Kanata starts again at the next login, so guest mode never sticks.
+
 ## Day to day
 
 - Reload after editing: `systemctl --user restart kanata`

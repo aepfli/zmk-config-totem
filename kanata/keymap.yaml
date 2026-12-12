@@ -1,0 +1,34 @@
+# Laptop (kanata) layout for keymap-drawer: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
+layout: {ortho_layout: {split: true, rows: 3, columns: 5, thumbs: 1}}
+draw_config: {key_h: 56, key_w: 62, combo_h: 22, combo_w: 30, n_columns: 1}
+layers:
+  base:
+    - [Q, W, E, R, T, Y, U, I, O, {t: "'", s: '"', h: "ctrl: `"}]
+    - [{t: A, h: GUI}, {t: S, h: ALT}, {t: D, h: CTRL}, {t: F, h: SHIFT}, G, H, {t: J, h: SHIFT}, {t: K, h: CTRL}, {t: L, h: ALT}, {t: P, h: GUI}]
+    - [Z, X, C, V, B, N, M, {t: ",", s: ";", h: "c+s: <"}, {t: ".", s: ":", h: "c+s: >"}, {t: "?", s: "!"}]
+    - [{t: L-Alt, h: write}, {t: R-Alt, h: code}]
+  write:
+    - ['', '', '', '', '', _, '=', '#', '%', '`']
+    - [{t: GUI, h: sticky}, {t: ALT, h: sticky}, {t: CTRL, h: sticky}, {t: SHIFT, h: sticky}, '', '-', '+', '@', '&', /]
+    - ['', '', '', '', '', '~', '*', '^', '|', \]
+    - [{type: held}, '']
+  code:
+    - [$, '{', '&', '}', ':', '', '', '', '', '']
+    - ['!', (, '=', ), '?', BSPC, {t: SHIFT, h: sticky}, {t: CTRL, h: sticky}, {t: ALT, h: sticky}, {t: GUI, h: sticky}]
+    - [/, '[', '-', ']', ;, DEL, '', '', '', '']
+    - ['', {type: held}]
+combos:
+  - {p: [0, 1], k: Esc, l: [base]}
+  - {p: [6, 7], k: Enter, l: [base]}
+  - {p: [8, 9], k: Enter, l: [base]}
+  - {p: [11, 12, 13], k: Enter, l: [base]}
+  - {p: [16, 17, 18], k: Enter, l: [base]}
+  - {p: [13, 16], k: CapsWord, l: [base], a: bottom}
+  - {p: [20, 21], k: Undo, l: [base], a: bottom}
+  - {p: [21, 22], k: "Copy", l: [base], a: bottom}
+  - {p: [22, 23], k: "Paste", l: [base], a: bottom}
+  - {p: [23, 24], k: Redo, l: [base], a: bottom}
+  - {p: [22, 23], k: '>', l: [code], a: bottom}
+  - {p: [21, 22], k: '<', l: [code], a: bottom}
+  - {p: [21, 22, 23], k: Clipboard, l: [base]}
+  - {p: [20, 21, 22], k: Cut, l: [base]}

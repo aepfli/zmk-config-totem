@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Super+Shift+K in Hyprland (o.bind_hold):
+#   tap  -> switch the laptop keyboard between my layout (kanata) and a plain keyboard
+#   hold -> show the keymap until the keys are released
+# Usage: kanata-toggle [press|release]   (no argument: toggle right away)
+set -euo pipefail
+
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+state="${XDG_RUNTIME_DIR:-/tmp}/kanata-toggle.state"
+png="${XDG_CACHE_HOME:-$HOME/.cache}/kanata-keymap.png"
+hold_ms=350
+
+osd() { command -v omarchy >/dev/null && omarchy osd -i keyboard -m "$1" -d 1500 || notify-send "Keyboard" "$1"; }
+
+toggle() {
+  if systemctl --user is-active --quiet kanata; then
+    systemctl --user stop kanata
+    osd "Normal keyboard"
+  else
+    systemctl --user start kanata
+    osd "My layout"
+  fi
+}
+
+render() {
+  if [[ ! -f $png || $here/keymap.svg -nt $png ]]; then
+    mkdir -p "$(dirname "$png")"
+    rsvg-convert -b white -z 1.5 "$here/keymap.svg" -o "$png"
+  fi
+}
+
+close_keymap() {
+  # omaview may still be starting: retry for up to 2 s
+  for _ in $(seq 20); do
+    if hyprctl clients -j | jq -e '.[] | select(.title == "kanata-keymap.png")' >/dev/null; then
+      hyprctl dispatch 'hl.dsp.window.close({ window = "title:^kanata-keymap\\.png$" })' >/dev/null
+      return
+    fi
+    sleep 0.1
+  done
+}
+
+case "${1:-}" in
+  press)
+    token="pressed-$EPOCHREALTIME"
+    echo "$token" > "$state"
+    (
+      sleep "$(awk "BEGIN{print $hold_ms/1000}")"
+      if [[ $(cat "$state" 2>/dev/null) == "$token" ]]; then
+        echo shown > "$state"
+        render
+        setsid omaview "$png" >/dev/null 2>&1 &
+      fi
+    ) &
+    ;;
+  release)
+    s="$(cat "$state" 2>/dev/null || true)"
+    rm -f "$state"
+    case "$s" in
+      shown)    close_keymap ;;
+      pressed-*) toggle ;;
+    esac
+    ;;
+  "") toggle ;;
+  *) echo "usage: $0 [press|release]" >&2; exit 2 ;;
+esac

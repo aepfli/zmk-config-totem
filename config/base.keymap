@@ -115,9 +115,10 @@ ZMK_TAP_DANCE(num_dance, bindings = <&num_word NUM>, <&sl FN>;
 
 /* Custom behaviors */
 
-// Alt+Tab swapper, requires PR #1366
+// Alt+Tab swapper (zmk-tri-state): hold the nav layer and tap repeatedly to cycle windows.
+// Alt, not Super: on Omarchy Alt+Tab focuses the next window, Super+Tab switches workspaces.
 ZMK_BEHAVIOR(swapper, tri_state,
-    bindings = <&kt LGUI>, <&kp TAB>, <&kt LGUI>;
+    bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
     ignored-key-positions = <LT2>;
 )
 
@@ -248,57 +249,39 @@ ZMK_LAYER(sym_type,
 //╰──────╯                             ╰─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────╯                             ╰──────╯
 )
 
-ZMK_BEHAVIOR(i3_sw, hold_tap,
-    flavor = "balanced";
-    tapping-term-ms = <200>;
-    quick-tap-ms = <QUICK_TAP_MS>;
-    bindings = <&kp>, <&kp>;
-)
+/* Window manager shortcuts on the nav layer (Omarchy / Hyprland) */
 
-ZMK_BEHAVIOR(i3_1, tap_dance,
-    tapping-term-ms = <200>;
-    bindings = <&mt LA(LG(N1)) LG(N1)>, <&kp LS(LG(N1))>;
-)
+// Workspace keys: tap = go to workspace N | hold = move window there and follow |
+// double-tap = send window there without following
+#define WS_KEY(NAME, KEY)                                                       \
+    ZMK_BEHAVIOR(NAME, tap_dance,                                               \
+        tapping-term-ms = <200>;                                                \
+        bindings = <&mt LS(LG(KEY)) LG(KEY)>, <&kp LS(LA(LG(KEY)))>;            \
+    )
+WS_KEY(ws_1, N1)
+WS_KEY(ws_2, N2)
+WS_KEY(ws_3, N3)
+WS_KEY(ws_4, N4)
+WS_KEY(ws_5, N5)
 
-ZMK_BEHAVIOR(i3_2, tap_dance,
-    tapping-term-ms = <200>;
-    bindings = <&mt LA(LG(N2)) LG(N2)>, <&kp LS(LG(N2))>;
-)
-
-ZMK_BEHAVIOR(i3_3, tap_dance,
-    tapping-term-ms = <200>;
-    bindings = <&mt LA(LG(N3)) LG(N3)>, <&kp LS(LG(N3))>;
-)
-
-ZMK_BEHAVIOR(i3_4, tap_dance,
-    tapping-term-ms = <200>;
-    bindings = <&mt LA(LG(N4)) LG(N4)>, <&kp LS(LG(N4))>;
-)
-
-ZMK_BEHAVIOR(i3_5, tap_dance,
-    tapping-term-ms = <200>;
-    bindings = <&mt LA(LG(N5)) LG(N5)>, <&kp LS(LG(N5))>;
-)
-#define I3_S(wsp) &as LS(keycode) keycode
-#define I3_1    &i3_1
-#define I3_2    &i3_2
-#define I3_3    &i3_3
-#define I3_4    &i3_4
-#define I3_5    &i3_5
-#define I3_SCR  &mt LG(LC(M)) LG(LC(A))
-#define I3_Q    &mt LG(LA(Q)) LG(LS(Q))
-#define I3_F    &mt LG(F) LG(LS(F))
+#define WM_CLOSE  &mt LG(ESC)      LG(W)   // tap: close window      | hold: system menu
+#define WM_FLOAT  &mt LG(O)        LG(T)   // tap: float/tile toggle | hold: pop out & pin
+#define WM_SCRPAD &mt LG(LA(S))    LG(S)   // tap: scratchpad        | hold: move window to scratchpad
+#define WM_FULL   &mt LG(LA(F))    LG(F)   // tap: fullscreen        | hold: full width
+#define WM_MENU   &kp LG(SPACE)            // Omarchy menu
+#define WM_TERM   &kp LG(RET)              // terminal
+#define WM_APPS   &kp LG(LA(SPACE))        // app launcher
 
 
 ZMK_LAYER(nav,
 //╭──────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮ ╭──────╮
-             I3_Q          ____          &kp LS(TAB)   &swapper      I3_SCR          &kp PG_UP     NAV_BSPC      NAV_UP        NAV_DEL       &kp PSCRN           
+             WM_CLOSE      WM_FLOAT      &kp LS(TAB)   &swapper      WM_SCRPAD       &kp PG_UP     NAV_BSPC      NAV_UP        NAV_DEL       &kp PSCRN           
 //├──────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├──────┤
-             &sk LGUI      &sk LALT      &sk LCTRL     &sk LSHFT     I3_F            &kp PG_DN     NAV_LEFT      NAV_DOWN      NAV_RIGHT     ____                
+             &sk LGUI      &sk LALT      &sk LCTRL     &sk LSHFT     WM_FULL         &kp PG_DN     NAV_LEFT      NAV_DOWN      NAV_RIGHT     ____                
 //├──────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤ ├──────┤
-    X_LB     I3_1          I3_2          I3_3          I3_4          I3_5            &kp INS       &kp TAB       ____          ____          ____            X_RB
+    X_LB     &ws_1         &ws_2         &ws_3         &ws_4         &ws_5           &kp INS       &kp TAB       ____          ____          ____            X_RB
 //├──────┤ ╰─────────────┴─────────────┼─────────────┼─────────────┼─────────────┤ ├─────────────┼─────────────┼─────────────┼─────────────┴─────────────╯ ├──────┤
-                                         ____          ____          ____            &kp LG(SPACE)   &kp LG(RET)  &kp LG(BSPC)                                   
+                                         ____          ____          ____            WM_MENU         WM_TERM      WM_APPS                                        
 //╰──────╯                             ╰─────────────┴─────────────┴─────────────╯ ╰─────────────┴─────────────┴─────────────╯                             ╰──────╯
 )
 

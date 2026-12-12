@@ -31,3 +31,4 @@ combos:
   - {p: [22, 23], k: '>', l: [code], a: bottom}
   - {p: [21, 22], k: '<', l: [code], a: bottom}
   - {p: [21, 22, 23], k: Clipboard, l: [base]}
+  - {p: [20, 21, 22], k: Cut, l: [base]}

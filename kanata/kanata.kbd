@@ -48,7 +48,7 @@
 
   ;; Copy / paste combos. The Totem's double-tap variants (cut, clipboard manager) don't work
   ;; inside kanata chords: every chord press starts a fresh tap-dance. X+C+V opens the clipboard
-  ;; manager instead (Omarchy: Super+Ctrl+V); cut is Ctrl+X via the D home row mod.
+  ;; manager instead (Omarchy: Super+Ctrl+V); Z+X+C is cut.
   ;; Super+C / Super+V are Omarchy's universal copy/paste: Ctrl+Shift+C/V in terminals, Ctrl+C/V elsewhere.
   cpy M-c
   pst M-v
@@ -69,6 +69,7 @@
   (x c) @xc  50 all-released (sym-write)   ;; base: copy     | coding layer: <
   (c v) @cv  50 all-released (sym-write)   ;; base: paste    | coding layer: >
   (x c v) M-C-v 50 all-released (sym-write sym-code)   ;; Omarchy clipboard manager
+  (z x c) M-x   50 all-released (sym-write sym-code)   ;; universal cut (Omarchy Super+X)
   (z x) C-z  50 all-released (sym-write sym-code)
   (v b) C-y  50 all-released (sym-write sym-code)
   (u i) ret  50 all-released ()

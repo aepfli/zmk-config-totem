@@ -334,6 +334,12 @@ path.combo {
 <rect rx="6" ry="6" x="140" y="129" width="30" height="22" class="combo"/>
 <text x="155" y="140" class="combo tap"><tspan style="font-size: 78%">Clipboard</tspan></text>
 </g>
+<g class="combo combopos-11">
+<path d="M93,140 l-41,0" class="combo"/>
+<path d="M93,140 l41,0" class="combo"/>
+<rect rx="6" ry="6" x="78" y="129" width="30" height="22" class="combo"/>
+<text x="93" y="140" class="combo tap">Cut</text>
+</g>
 </g>
 </g>
 <g transform="translate(30, 280)" class="layer-write">

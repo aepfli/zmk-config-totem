@@ -1,0 +1,11 @@
+# keymap-drawer configuration, see keymap-drawer's CONFIGURATION.md for all options
+parse_config:
+  # urob's zmk-helpers (ZMK_LAYER, ZMK_HOLD_TAP, key labels, ...) are fetched by the workflow via west.
+  zmk_additional_includes:
+    - modules/zmk/helpers/include
+  # Layer indices are only known after preprocessing, so label these hold-taps by hand.
+  raw_binding_map:
+    "&lt_bs 3 0": {t: BSPC, h: sym_code}
+    "&lt_del 6 0": {t: DEL, h: idea}
+    "&smart_num 4 0": {t: NumWord, h: numblock}
+    "&swapper": Alt+Tab

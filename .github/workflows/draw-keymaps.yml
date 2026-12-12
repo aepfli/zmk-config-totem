@@ -1,0 +1,40 @@
+name: Draw keymaps
+
+on:
+  # Drawings are committed back only for pushes to master.
+  push:
+    branches: [master]
+    paths:
+      - 'config/*.keymap'
+      - 'config/*.dtsi'
+      - 'config/*.json'
+      - 'config/west.yml'
+      - 'keymap_drawer.config.yaml'
+      - '.github/workflows/draw-keymaps.yml'
+  # Pull requests (including Renovate and forks) only get the drawings as an artifact.
+  pull_request:
+    paths:
+      - 'config/*.keymap'
+      - 'config/*.dtsi'
+      - 'config/*.json'
+      - 'config/west.yml'
+      - 'keymap_drawer.config.yaml'
+      - '.github/workflows/draw-keymaps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    # Commits made with GITHUB_TOKEN do not trigger new runs, so this cannot loop.
+    # contents: write is only effective on push; PRs from forks always get a read-only token.
+    permissions:
+      contents: write
+    # Only keymaps matter, base.keymap is included by the others and not drawn on its own.
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@a44809b8cc718cbff646641f49a8f71a9368336d # v0.23.0
+    with:
+      keymap_patterns: 'config/totem.keymap config/dasbob.keymap'
+      destination: ${{ github.event_name == 'push' && 'commit' || 'artifact' }}
+      commit_message: 'docs: update keymap drawings [skip ci]'
+      fail_on_error: true

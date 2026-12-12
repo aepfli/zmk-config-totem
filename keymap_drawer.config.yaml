@@ -9,3 +9,8 @@ parse_config:
     "&lt_del 6 0": {t: DEL, h: idea}
     "&smart_num 4 0": {t: NumWord, h: numblock}
     "&swapper": Alt+Tab
+    "&ws_1": {t: "WS 1", h: "move", s: "2x: send"}
+    "&ws_2": {t: "WS 2", h: "move", s: "2x: send"}
+    "&ws_3": {t: "WS 3", h: "move", s: "2x: send"}
+    "&ws_4": {t: "WS 4", h: "move", s: "2x: send"}
+    "&ws_5": {t: "WS 5", h: "move", s: "2x: send"}

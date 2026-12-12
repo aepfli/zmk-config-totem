@@ -2,5 +2,37 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "description": "Renovate cannot parse ZMK's west manifest natively, so config/west.yml is handled by a regex custom manager. All west projects are pinned to a commit sha with a trailing '# main' comment and tracked as git digests on branch main.",
+  "dependencyDashboard": false,
+  "schedule": ["before 6am on monday"],
+  "customManagers": [
+    {
+      "description": "West projects pinned as 'revision: <40-char sha> # <branch>' (zmk, urob modules, zmk-dongle-display). The remote name is the GitHub owner. Projects without an explicit sha (e.g. zephyr, or tag/default revisions) are intentionally not matched.",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)config/west\\.yml$/"],
+      "matchStrings": [
+        "- name: (?<depName>zmk|zmk-adaptive-key|zmk-auto-layer|zmk-helpers|zmk-leader-key|zmk-tri-state|zmk-dongle-display)[ \\t]*\\n(?:[ \\t]+[a-z-]+:[^\\n]*\\n)*?[ \\t]+remote: (?<remote>[\\w.-]+)[ \\t]*\\n(?:[ \\t]+[a-z-]+:[^\\n]*\\n)*?[ \\t]+revision: (?<currentDigest>[a-f0-9]{40})[ \\t]*# (?<currentValue>[\\w./-]+)"
+      ],
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/{{{remote}}}/{{{depName}}}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "ZMK in west.yml and the reusable build workflow ref must always move together, otherwise firmware and CI drift apart.",
+      "matchPackageNames": [
+        "zmkfirmware/zmk",
+        "https://github.com/zmkfirmware/zmk"
+      ],
+      "groupName": "ZMK",
+      "groupSlug": "zmk"
+    },
+    {
+      "description": "urob ZMK modules update together in one PR.",
+      "matchPackageNames": ["https://github.com/urob/**"],
+      "groupName": "urob ZMK modules",
+      "groupSlug": "urob-zmk-modules"
+    }
   ]
 }

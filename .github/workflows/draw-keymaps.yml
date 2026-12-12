@@ -20,10 +20,17 @@ on:
       - 'config/west.yml'
       - 'keymap_drawer.config.yaml'
       - '.github/workflows/draw-keymaps.yml'
+  # Manual runs on master commit the drawings too (e.g. to redo a failed run).
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Merging several PRs in a row starts overlapping runs; the later one would be rejected
+# as non-fast-forward when committing. Run one at a time per ref instead.
+concurrency:
+  group: draw-keymaps-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   draw:
@@ -35,6 +42,7 @@ jobs:
     uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@a44809b8cc718cbff646641f49a8f71a9368336d # v0.23.0
     with:
       keymap_patterns: 'config/totem.keymap config/dasbob.keymap'
-      destination: ${{ github.event_name == 'push' && 'commit' || 'artifact' }}
+      # Commit on pushes to master and on manual runs from master; everything else gets an artifact.
+      destination: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')) && 'commit' || 'artifact' }}
       commit_message: 'docs: update keymap drawings [skip ci]'
       fail_on_error: true

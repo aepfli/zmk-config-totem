@@ -47,8 +47,9 @@
   oss (one-shot 900 lsft)
 
   ;; Tap dances (Totem copy_cut / paste_q)
-  cpy (tap-dance 200 (C-ins C-x))   ;; tap: copy   | double-tap: cut
-  pst (tap-dance 200 (C-v M-C-v))   ;; tap: paste  | double-tap: clipboard manager (Omarchy: Super+Ctrl+V)
+  cpy (tap-dance 400 (C-ins C-x))   ;; tap: copy   | double-tap: cut
+  pst (tap-dance 400 (C-v M-C-v))   ;; tap: paste  | double-tap: clipboard manager (Omarchy: Super+Ctrl+V)
+  ;; combo tap dances use 400 ms: chords need 150 ms idle first, so 200 ms left only a 50 ms window
   cw  (caps-word 2000)
   xc  (switch ((layer sym-code)) S-, break () @cpy break)
   cv  (switch ((layer sym-code)) S-. break () @pst break)

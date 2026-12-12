@@ -31,7 +31,7 @@ layers:
   - {t: ',', s: ;}
   - {t: ., s: ':'}
   - {t: '?', s: '!'}
-  - {t: Repeat, h: Mouse}
+  - '&key_repeat'
   - {t: TAB, h: nav}
   - {t: SPACE, h: sym_type, s: '&dot_spc'}
   - {t: BSPC, h: sym_code}
@@ -75,11 +75,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   nav:
-  - {t: Gui+Sft+Q, h: Gui+Alt+Q}
-  - {t: ▽, type: trans}
+  - {t: Gui+W, h: Gui+ESC}
+  - {t: Gui+T, h: Gui+O}
   - Sft+TAB
   - Alt+Tab
-  - {t: Gui+Ctl+A, h: Gui+Ctl+M}
+  - {t: Gui+S, h: Gui+Alt+S}
   - PG UP
   - {t: BSPC, h: Ctl+BSPC}
   - {t: UP, h: Ctl+HOME}
@@ -89,17 +89,17 @@ layers:
   - {t: LALT, h: sticky}
   - {t: LCTRL, h: sticky}
   - {t: LSHFT, h: sticky}
-  - {t: Gui+Sft+F, h: Gui+F}
+  - {t: Gui+F, h: Gui+Alt+F}
   - PG DN
   - {t: LEFT, h: HOME}
   - {t: DOWN, h: Ctl+END}
   - {t: RIGHT, h: END}
   - {t: ▽, type: trans}
-  - '&i3_1'
-  - '&i3_2'
-  - '&i3_3'
-  - '&i3_4'
-  - '&i3_5'
+  - {t: WS 1, h: move, s: '2x: send'}
+  - {t: WS 2, h: move, s: '2x: send'}
+  - {t: WS 3, h: move, s: '2x: send'}
+  - {t: WS 4, h: move, s: '2x: send'}
+  - {t: WS 5, h: move, s: '2x: send'}
   - INS
   - TAB
   - {t: ▽, type: trans}
@@ -110,7 +110,7 @@ layers:
   - {t: ▽, type: trans}
   - Gui+SPACE
   - Gui+RET
-  - Gui+BSPC
+  - Gui+Alt+SPACE
   sym_code:
   - {t: $, s: ^}
   - '{'

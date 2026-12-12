@@ -1,20 +1,27 @@
+# Board names use Zephyr 4 hardware model v2 (HWMv2) with the ZMK variant:
+#   seeeduino_xiao_ble -> xiao_ble//zmk
+#   nice_nano_v2       -> nice_nano@2.0.0//zmk
+# See https://zmk.dev/blog/2025/12/09/zephyr-4-1
 include:
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_left
-  - board: seeeduino_xiao_ble
+    artifact-name: totem_left
+  - board: xiao_ble//zmk
     shield: totem_right
-  - board: seeeduino_xiao_ble
+    artifact-name: totem_right
+  - board: xiao_ble//zmk
     shield: totem_dongle dongle_display
     artifact-name: totem_dongle
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: seed_reset
 
-  - board: nice_nano_v2
+  - board: nice_nano@2.0.0//zmk
     shield: dasbob_left
-  - board: nice_nano_v2
+    artifact-name: dasbob_left
+  - board: nice_nano@2.0.0//zmk
     shield: dasbob_right
-  - board:  nice_nano_v2
+    artifact-name: dasbob_right
+  - board: nice_nano@2.0.0//zmk
     shield: settings_reset
     artifact-name: nicenano_reset
-# there is no settingsreset (needed) for the XIAO

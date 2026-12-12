@@ -15,21 +15,36 @@
 #define COMBO_IDLE_FAST 150
 #define COMBO_IDLE_SLOW 50
 
+/* Combo active on all layers. ZMK main dropped the 0xff "all layers" value
+   (and zmk-helpers dropped its ALL alias); omitting `layers` means all layers. */
+#define COMBO_ALL(name, combo_bindings, keypos, combo_timeout, combo_idle) \
+    / { \
+        combos { \
+            compatible = "zmk,combos"; \
+            combo_ ## name { \
+                timeout-ms = <combo_timeout>; \
+                bindings = <combo_bindings>; \
+                key-positions = <keypos>; \
+                require-prior-idle-ms = <combo_idle>; \
+            }; \
+        }; \
+    };
+
 ZMK_COMBO(gt,         &kp GT,         LB1 LB2,     SYMC, COMBO_TERM_FAST, COMBO_IDLE_FAST)
 ZMK_COMBO(lt,         &kp LT,         LB2 LB3,     SYMC, COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-ZMK_COMBO(esc,        &kp ESC,        LT4 LT3,     ALL, COMBO_TERM_FAST, COMBO_IDLE_FAST)
+COMBO_ALL(esc,        &kp ESC,        LT4 LT3,     COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
-ZMK_COMBO(ente1,      &kp ENTER,      RT4 RT3,     ALL, COMBO_TERM_FAST, COMBO_IDLE_FAST)
-ZMK_COMBO(ente2,      &kp ENTER,      RT1 RT2,     ALL, COMBO_TERM_FAST, COMBO_IDLE_FAST)
-ZMK_COMBO(enteR,      &kp ENTER,      RM1 RM2 RM3, ALL, COMBO_TERM_FAST, COMBO_IDLE_FAST)
-ZMK_COMBO(enteL,      &kp ENTER,      LM1 LM2 LM3, ALL, COMBO_TERM_SLOW, COMBO_IDLE_FAST)
+COMBO_ALL(ente1,      &kp ENTER,      RT4 RT3,     COMBO_TERM_FAST, COMBO_IDLE_FAST)
+COMBO_ALL(ente2,      &kp ENTER,      RT1 RT2,     COMBO_TERM_FAST, COMBO_IDLE_FAST)
+COMBO_ALL(enteR,      &kp ENTER,      RM1 RM2 RM3, COMBO_TERM_FAST, COMBO_IDLE_FAST)
+COMBO_ALL(enteL,      &kp ENTER,      LM1 LM2 LM3, COMBO_TERM_SLOW, COMBO_IDLE_FAST)
 
 ZMK_COMBO(caps_word,  &caps_word,     LM1 RM1,     DEF, COMBO_TERM_SLOW, COMBO_IDLE_FAST)
 
 ZMK_COMBO(warpd,      &kp LG(LA(X)),  LH0 RH0,     DEF, COMBO_TERM_SLOW, COMBO_IDLE_FAST)
 
-//ZMK_COMBO(ctrldel,  &kp LC(BSPC),   RH0 RH1,     ALL, COMBO_TERM_FAST, COMBO_IDLE_FAST)
+//COMBO_ALL(ctrldel,  &kp LC(BSPC),   RH0 RH1,     COMBO_TERM_FAST, COMBO_IDLE_FAST)
 
 ZMK_COMBO(paste,       &paste_q,      LB1 LB2,     DEF, COMBO_TERM_FAST, COMBO_IDLE_FAST)
 

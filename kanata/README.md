@@ -13,6 +13,7 @@ Removing that line would make kanata grab every keyboard, including the Totem.
 - Shifted punctuation: shift `,` gives `;`, shift `.` gives `:`, `?` with shift gives `!`, ctrl+shift on `,` and `.` gives `<` and `>`, ctrl on `'` gives a backtick.
 
 The laptop has a single space bar and no thumb cluster, so the Alt keys act as the thumb layer keys.
+The physical Shift, Enter and Backspace keys are disabled on purpose, to build the habit: Shift comes from the F/J home row mods, Enter from the combos, Backspace from tapping right Alt.
 Num word and the nav, number, function, IDEA and mouse layers are not ported yet.
 
 ## Install (Arch / Omarchy)

@@ -15,6 +15,7 @@
   a    s    d    f    g    h    j    k    l    ;
   z    x    c    v    b    n    m    ,    .    /
   lalt ralt
+  lsft rsft ret  bspc
 )
 
 (defvar
@@ -87,6 +88,9 @@
   @a   @s   @d   @f   g    h    @j   @k   @l   @p
   z    x    c    v    b    n    m    @cma @dot @qex
   @wrt @cod
+  ;; training wheels off: Shift, Enter and Backspace do nothing. Use the home row
+  ;; mods (F/J), the Enter combos and the right Alt tap instead. Guest mode turns kanata off.
+  XX   XX   XX   XX
 )
 
 ;; Writing symbols (Totem sym_type): left thumb, symbols on the right hand
@@ -95,6 +99,7 @@
   @osg @osa @osc @oss _    min   S-=  S-2  S-7  /
   _    _    _    _    _    S-grv S-8  S-6  S-\  \
   _    _
+  _    _    _    _
 )
 
 ;; Coding symbols (Totem sym_code): right thumb, symbols on the left hand
@@ -103,4 +108,5 @@
   S-1  S-9  =    S-0  S-/  bspc @oss @osc @osa @osg
   /    [    min  ]    ;    del  _    _    _    _
   _    _
+  _    _    _    _
 )

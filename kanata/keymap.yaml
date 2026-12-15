@@ -1,4 +1,6 @@
-# Laptop (kanata) layout for keymap-drawer: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
+# Laptop (kanata) layout for keymap-drawer, drawn as a split: on the laptop the right half
+# sits one key further right (wide mod), leaving the keys labelled Y/H/N empty.
+# Draw: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
 layout: {ortho_layout: {split: true, rows: 3, columns: 5, thumbs: 1}}
 draw_config: {key_h: 56, key_w: 62, combo_h: 22, combo_w: 30, n_columns: 1}
 layers:

@@ -13,7 +13,7 @@ Removing that line would make kanata grab every keyboard, including the Totem.
 - Shifted punctuation: shift `,` gives `;`, shift `.` gives `:`, `?` with shift gives `!`, ctrl+shift on `,` and `.` gives `<` and `>`, ctrl on `'` gives a backtick.
 
 The laptop has a single space bar and no thumb cluster, so the Alt keys act as the thumb layer keys.
-The right hand sits one key further right ("wide mod"): the right index finger rests on the key labelled K, so the keys labelled Y, H and N form an empty middle column, like on a split keyboard. The key labels on the right side no longer match what they type; the combos are defined on physical keys and follow the shift.
+The right hand sits one key further right ("wide mod"): the right index finger rests on the key labelled K, so the keys labelled Y, H and N form an empty middle column, like on a split keyboard. The key labels on the right side no longer match what they type; the combos are defined on physical keys and follow the shift. The number row follows too: the key labelled 6 is empty, the keys labelled 7, 8, 9, 0, - and = type 6, 7, 8, 9, 0 and -, and = moves onto the Backspace key.
 The physical Shift, Enter and Backspace keys are disabled on purpose, to build the habit: Shift comes from the F/J home row mods, Enter from the combos, Backspace from tapping right Alt.
 Num word and the nav, number, function, IDEA and mouse layers are not ported yet.
 

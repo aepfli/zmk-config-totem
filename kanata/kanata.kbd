@@ -12,7 +12,9 @@
 
 ;; Wide mod: the right hand sits one key further right (index finger on the key labelled K),
 ;; so the keys labelled Y, H and N become an empty middle column, like on a split keyboard.
+;; The number row follows: 6 is empty, the keys labelled 7 8 9 0 - = type 6 7 8 9 0 -, and = is on Backspace.
 (defsrc
+  1    2    3    4    5    6    7    8    9    0    min  =
   q    w    e    r    t    y    u    i    o    p    [
   a    s    d    f    g    h    j    k    l    ;    '
   z    x    c    v    b    n    m    ,    .    /    rsft
@@ -87,17 +89,19 @@
 )
 
 (deflayer base
+  1    2    3    4    5    XX   6    7    8    9    0    min
   q    w    e    r    t    XX   y    u    i    o    @sqt
   @a   @s   @d   @f   g    XX   h    @j   @k   @l   @p
   z    x    c    v    b    XX   n    m    @cma @dot @qex
   @wrt @cod
   ;; training wheels off: Shift, Enter and Backspace do nothing. Use the home row
   ;; mods (F/J), the Enter combos and the right Alt tap instead. Guest mode turns kanata off.
-  XX   XX   XX
+  XX   XX   =
 )
 
 ;; Writing symbols (Totem sym_type): left thumb, symbols on the right hand
 (deflayer sym-write
+  _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    S-min =    S-3  S-5  grv
   @osg @osa @osc @oss _    _    min   S-=  S-2  S-7  /
   _    _    _    _    _    _    S-grv S-8  S-6  S-\  \
@@ -107,6 +111,7 @@
 
 ;; Coding symbols (Totem sym_code): right thumb, symbols on the left hand
 (deflayer sym-code
+  _    _    _    _    _    _    _    _    _    _    _    _
   S-4  S-[  S-7  S-]  S-;  _    _    _    _    _    _
   S-1  S-9  =    S-0  S-/  _    bspc @oss @osc @osa @osg
   /    [    min  ]    ;    _    del  _    _    _    _

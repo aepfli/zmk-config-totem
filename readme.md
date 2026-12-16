@@ -28,6 +28,15 @@ I wanted to create a more rolling motion from outward to inward, also like sunak
 
 > **Note** I am still exploring the coding part, and this might be subject to be changed.
 
+## Dongles
+
+The TOTEM halves work with either of two dongles, built from the same `totem_dongle` shield:
+
+- `totem_dongle`: a XIAO BLE with a 128x64 OLED (`totem_dongle_oled` + `dongle_display` shields).
+- `totem_dongle_halcyon`: splitkb's [Halcyon dongle](https://docs.splitkb.com/product-guides/halcyon-dongle), no display. `halcyon_reset` is its settings reset.
+
+The halves pair with one dongle at a time; to switch, reset the halves (`seed_reset`) and the new dongle, then pair again.
+
 ## Laptop keyboard (kanata)
 
 The `kanata/` folder ports the home row mods, combos and symbol layers to a laptop keyboard.
@@ -38,6 +47,10 @@ See [kanata/README.md](kanata/README.md).
 - improvement to shortcut layer, and rethinking how to access it
 
 ## Changelog
+
+### 2026-12-16
+
+- adding a Halcyon dongle build next to the XIAO dongle with display
 
 ### 2026-12-12
 

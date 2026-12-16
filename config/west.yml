@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/urob
     - name: englmaxi
       url-base: https://github.com/englmaxi
+    - name: splitkb
+      url-base: https://github.com/splitkb
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -17,6 +19,11 @@ manifest:
     - name: zmk-dongle-display
       remote: englmaxi
       revision: 2bb333f87136d33e94a49d86236ed9ec254a8060 # main
+
+    # Board definition for splitkb's Halcyon dongle (halcyon_dongle//zmk)
+    - name: zmk-halcyon-module
+      remote: splitkb
+      revision: 89de50cb69abbf8ddab84b72687e2aa4975d6076 # main
 
     # ZMK modules
     - name: zmk-adaptive-key

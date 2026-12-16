@@ -1,5 +1,20 @@
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
+  # Name the firmware download zmk-firmware-<build date>-<short commit> instead of plain "firmware".
+  # For pull requests this uses the PR's head commit, not GitHub's temporary merge commit.
+  archive-name:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.name.outputs.name }}
+    steps:
+      - id: name
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: echo "name=zmk-firmware-$(date -u +%Y-%m-%d)-${SHA::7}" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: archive-name
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@603bc3c75759ae59ead26d7e772f91157833a2e8 # main
+    with:
+      archive_name: ${{ needs.archive-name.outputs.name }}

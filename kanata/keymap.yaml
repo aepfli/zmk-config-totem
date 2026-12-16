@@ -1,4 +1,6 @@
-# Laptop (kanata) layout for keymap-drawer: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
+# Laptop (kanata) layout for keymap-drawer, drawn as a split: on the laptop the right half
+# sits one key further right (wide mod), leaving the keys labelled Y/H/N empty.
+# Draw: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
 layout: {ortho_layout: {split: true, rows: 3, columns: 5, thumbs: 1}}
 draw_config: {key_h: 56, key_w: 62, combo_h: 22, combo_w: 30, n_columns: 1}
 layers:
@@ -6,7 +8,7 @@ layers:
     - [Q, W, E, R, T, Y, U, I, O, {t: "'", s: '"', h: "ctrl: `"}]
     - [{t: A, h: GUI}, {t: S, h: ALT}, {t: D, h: CTRL}, {t: F, h: SHIFT}, G, H, {t: J, h: SHIFT}, {t: K, h: CTRL}, {t: L, h: ALT}, {t: P, h: GUI}]
     - [Z, X, C, V, B, N, M, {t: ",", s: ";", h: "c+s: <"}, {t: ".", s: ":", h: "c+s: >"}, {t: "?", s: "!"}]
-    - [{t: L-Alt, h: write}, {t: R-Alt, h: code}]
+    - [{t: Tab, h: write}, {t: BSPC, h: code}]
   write:
     - ['', '', '', '', '', _, '=', '#', '%', '`']
     - [{t: GUI, h: sticky}, {t: ALT, h: sticky}, {t: CTRL, h: sticky}, {t: SHIFT, h: sticky}, '', '-', '+', '@', '&', /]

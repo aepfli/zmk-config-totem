@@ -10,18 +10,23 @@
   chords-v2-min-idle 150
 )
 
+;; Wide mod: the right hand sits one key further right (index finger on the key labelled K),
+;; so the keys labelled Y, H and N become an empty middle column, like on a split keyboard.
+;; The number row follows: 6 is empty, the keys labelled 7 8 9 0 - = type 6 7 8 9 0 -, and = is on Backspace.
 (defsrc
-  q    w    e    r    t    y    u    i    o    p
-  a    s    d    f    g    h    j    k    l    ;
-  z    x    c    v    b    n    m    ,    .    /
+  1    2    3    4    5    6    7    8    9    0    min  =
+  q    w    e    r    t    y    u    i    o    p    [
+  a    s    d    f    g    h    j    k    l    ;    '
+  z    x    c    v    b    n    m    ,    .    /    rsft
   lalt ralt
+  lsft ret  bspc
 )
 
 (defvar
   ;; Totem uses 280 ms; lower this if mods feel sluggish on the flat keyboard
   t 280
   left  (q w e r t a s d f g z x c v b)
-  right (y u i o p h j k l ; n m , . /)
+  right (y u i o p [ h j k l ; ' n m , . / rsft)   ;; physical keys, incl. the middle column
 )
 
 (defalias
@@ -36,9 +41,11 @@
   ;; right pinky home is P (Totem layout), so ; moves to the comma key's shift
   p (tap-hold-release-keys $t $t p rmet $right)
 
-  ;; Thumb layer keys: hold = symbol layer, tap = the Alt key as before
-  wrt (tap-hold-press 200 200 lalt (layer-while-held sym-write))
-  cod (tap-hold-press 200 200 ralt (layer-while-held sym-code))
+  ;; Thumb layer keys: hold = symbol layer, tap = Tab (left) / Backspace (right, like the Totem).
+  ;; tap-hold-release: the layer only activates when another key is pressed and released while
+  ;; holding, so rolling Backspace into the next letter stays a tap.
+  wrt (tap-hold-release 200 200 tab (layer-while-held sym-write))
+  cod (tap-hold-release 200 200 bspc (layer-while-held sym-code))
 
   ;; Sticky mods (ZMK &sk) for the symbol layers
   osg (one-shot 900 lmet)
@@ -65,40 +72,49 @@
 
 ;; Combos (Totem config/combos.dtsi)
 (defchordsv2
-  (f j) @cw  50 all-released (sym-write sym-code)
+  ;; chords use physical keys: right-hand ones are one key to the right of their letter (wide mod)
+  (f k) @cw  50 all-released (sym-write sym-code)   ;; F + J
   (x c) @xc  50 all-released (sym-write)   ;; base: copy     | coding layer: <
   (c v) @cv  50 all-released (sym-write)   ;; base: paste    | coding layer: >
   (x c v) M-C-v 50 all-released (sym-write sym-code)   ;; Omarchy clipboard manager
   (z x c) M-x   50 all-released (sym-write sym-code)   ;; universal cut (Omarchy Super+X)
   (z x) C-z  50 all-released (sym-write sym-code)
   (v b) C-y  50 all-released (sym-write sym-code)
-  (u i) ret  50 all-released ()
-  (o p) ret  50 all-released ()   ;; the key labelled P types ' (Totem layout)
+  (i o) ret  50 all-released ()   ;; U + I
+  (p [) ret  50 all-released ()   ;; O + '
   (q w) esc  50 all-released ()
   ;; 3-key home row Enter (Totem feat/mc-layer combos.dtsi)
   (s d f) ret 50 all-released ()
-  (j k l) ret 50 all-released ()
+  (k l ;) ret 50 all-released ()   ;; J + K + L
 )
 
 (deflayer base
-  q    w    e    r    t    y    u    i    o    @sqt
-  @a   @s   @d   @f   g    h    @j   @k   @l   @p
-  z    x    c    v    b    n    m    @cma @dot @qex
+  1    2    3    4    5    XX   6    7    8    9    0    min
+  q    w    e    r    t    XX   y    u    i    o    @sqt
+  @a   @s   @d   @f   g    XX   h    @j   @k   @l   @p
+  z    x    c    v    b    XX   n    m    @cma @dot @qex
   @wrt @cod
+  ;; training wheels off: Shift, Enter and Backspace do nothing. Use the home row
+  ;; mods (F/J), the Enter combos and the right Alt tap instead. Guest mode turns kanata off.
+  XX   XX   =
 )
 
 ;; Writing symbols (Totem sym_type): left thumb, symbols on the right hand
 (deflayer sym-write
-  _    _    _    _    _    S-min =    S-3  S-5  grv
-  @osg @osa @osc @oss _    min   S-=  S-2  S-7  /
-  _    _    _    _    _    S-grv S-8  S-6  S-\  \
+  _    _    _    _    _    _    _    _    _    _    _    _
+  _    _    _    _    _    _    S-min =    S-3  S-5  grv
+  @osg @osa @osc @oss _    _    min   S-=  S-2  S-7  /
+  _    _    _    _    _    _    S-grv S-8  S-6  S-\  \
   _    _
+  _    _    _
 )
 
 ;; Coding symbols (Totem sym_code): right thumb, symbols on the left hand
 (deflayer sym-code
-  S-4  S-[  S-7  S-]  S-;  _    _    _    _    _
-  S-1  S-9  =    S-0  S-/  bspc @oss @osc @osa @osg
-  /    [    min  ]    ;    del  _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _
+  S-4  S-[  S-7  S-]  S-;  _    _    _    _    _    _
+  S-1  S-9  =    S-0  S-/  _    bspc @oss @osc @osa @osg
+  /    [    min  ]    ;    _    del  _    _    _    _
   _    _
+  _    _    _
 )

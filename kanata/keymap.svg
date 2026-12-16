@@ -264,13 +264,13 @@ path.combo {
 </g>
 <g transform="translate(279, 196)" class="key keypos-30">
 <rect rx="6" ry="6" x="-29" y="-26" width="58" height="52" class="key"/>
-<text x="0" y="0" class="key tap">L-Alt</text>
+<text x="0" y="0" class="key tap">Tab</text>
 <a href="#write">
 <text x="0" y="24" class="key hold layer-activator">write</text>
 </a></g>
 <g transform="translate(371, 196)" class="key keypos-31">
 <rect rx="6" ry="6" x="-29" y="-26" width="58" height="52" class="key"/>
-<text x="0" y="0" class="key tap">R-Alt</text>
+<text x="0" y="0" class="key tap">BSPC</text>
 <a href="#code">
 <text x="0" y="24" class="key hold layer-activator">code</text>
 </a></g>

@@ -9,12 +9,20 @@ include:
   - board: xiao_ble//zmk
     shield: totem_right
     artifact-name: totem_right
+  # Two dongle options for the same TOTEM halves: a XIAO with an OLED, or splitkb's Halcyon dongle
+  # (no display). Halves pair with one dongle at a time; switching needs a settings reset.
   - board: xiao_ble//zmk
-    shield: totem_dongle dongle_display
+    shield: totem_dongle totem_dongle_oled dongle_display
     artifact-name: totem_dongle
+  - board: halcyon_dongle//zmk
+    shield: totem_dongle
+    artifact-name: totem_dongle_halcyon
   - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: seed_reset
+  - board: halcyon_dongle//zmk
+    shield: settings_reset
+    artifact-name: halcyon_reset
 
   - board: nice_nano@2.0.0//zmk
     shield: dasbob_left

@@ -1,0 +1,32 @@
+/*
+ * 128x64 SSD1306 OLED on the XIAO's I2C pins, for the TOTEM dongle.
+ * Build as: shield: totem_dongle totem_dongle_oled dongle_display
+ * The Halcyon dongle has no display and builds plain totem_dongle.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/ {
+    chosen {
+        zephyr,display = &oled;
+    };
+};
+
+&xiao_i2c {
+    status = "okay";
+
+    oled: ssd1306@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <64>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <63>;
+        segment-remap;
+        com-invdir;
+        inversion-on;
+        prechargep = <0x22>;
+    };
+};

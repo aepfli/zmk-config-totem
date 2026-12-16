@@ -12,3 +12,13 @@ config SHIELD_TOTEM_DONGLE
 
 config SHIELD_TOTEM_DONGLE_OLED
     def_bool $(shields_list_contains,totem_dongle_oled)
+
+# splitkb's halcyon_dongle board sets two options that exist only in splitkb's ZMK fork
+# (main+halcyon-fixes), not in upstream ZMK. Assigning an undefined option aborts the build,
+# so declare them here as no-ops. Shield Kconfig files are read for every build in this repo.
+# Drop these once upstream ZMK has them (or the module stops setting them).
+config ZMK_EXT_POWER_START
+    bool
+
+config ZMK_BLE_PROFILE_ADVERTISING
+    bool

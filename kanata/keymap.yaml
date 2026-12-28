@@ -1,22 +1,34 @@
-# Laptop (kanata) layout for keymap-drawer: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
-layout: {ortho_layout: {split: true, rows: 3, columns: 5, thumbs: 1}}
+# Laptop (kanata) layout for keymap-drawer, drawn as a split: on the laptop the right half
+# sits one key further right (wide mod), leaving the keys labelled Y/H/N empty.
+# Draw: uvx --from keymap-drawer keymap draw kanata/keymap.yaml
+layout: {ortho_layout: {split: true, rows: 3, columns: 5, thumbs: 2}}
 draw_config: {key_h: 56, key_w: 62, combo_h: 22, combo_w: 30, n_columns: 1}
 layers:
   base:
     - [Q, W, E, R, T, Y, U, I, O, {t: "'", s: '"', h: "ctrl: `"}]
     - [{t: A, h: GUI}, {t: S, h: ALT}, {t: D, h: CTRL}, {t: F, h: SHIFT}, G, H, {t: J, h: SHIFT}, {t: K, h: CTRL}, {t: L, h: ALT}, {t: P, h: GUI}]
     - [Z, X, C, V, B, N, M, {t: ",", s: ";", h: "c+s: <"}, {t: ".", s: ":", h: "c+s: >"}, {t: "?", s: "!"}]
-    - [{t: L-Alt, h: write}, {t: R-Alt, h: code}]
+    - [{t: Tab, h: nav, s: LAlt}, {t: Space, h: write}, {t: BSPC, h: code, s: RAlt}, {t: '', h: num, s: RCtrl}]
   write:
     - ['', '', '', '', '', _, '=', '#', '%', '`']
     - [{t: GUI, h: sticky}, {t: ALT, h: sticky}, {t: CTRL, h: sticky}, {t: SHIFT, h: sticky}, '', '-', '+', '@', '&', /]
     - ['', '', '', '', '', '~', '*', '^', '|', \]
-    - [{type: held}, '']
+    - ['', {type: held}, '', '']
   code:
     - [$, '{', '&', '}', ':', '', '', '', '', '']
     - ['!', (, '=', ), '?', BSPC, {t: SHIFT, h: sticky}, {t: CTRL, h: sticky}, {t: ALT, h: sticky}, {t: GUI, h: sticky}]
     - [/, '[', '-', ']', ;, DEL, '', '', '', '']
-    - ['', {type: held}]
+    - ['', '', {type: held}, '']
+  nav:
+    - [{t: Close, h: sys menu}, {t: Float, h: pin}, S-Tab, Alt-Tab, {t: Scratch, h: move}, PgUp, {t: BSPC, h: word}, {t: Up, h: top}, {t: DEL, h: word}, PrtSc]
+    - [{t: GUI, h: sticky}, {t: ALT, h: sticky}, {t: CTRL, h: sticky}, {t: SHIFT, h: sticky}, {t: Full, h: width}, PgDn, {t: Left, h: home}, {t: Down, h: bottom}, {t: Right, h: end}, '']
+    - [{t: WS1, h: move}, {t: WS2, h: move}, {t: WS3, h: move}, {t: WS4, h: move}, {t: WS5, h: move}, Ins, Tab, '', '', '']
+    - [{type: held}, '', Menu, Apps]
+  num:
+    - [':', '7', '8', '9', {t: '*', s: /}, '', '', '', '', '']
+    - ['', '4', '5', '6', {t: '+', s: '-'}, '', {t: SHIFT, h: sticky}, {t: CTRL, h: sticky}, {t: ALT, h: sticky}, {t: GUI, h: sticky}]
+    - ['', '1', '2', '3', '', '', '', '', '', '']
+    - ['0', '.', '', {type: held}]
 combos:
   - {p: [0, 1], k: Esc, l: [base]}
   - {p: [6, 7], k: Enter, l: [base]}

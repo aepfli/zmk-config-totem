@@ -901,11 +901,11 @@ path.combo {
 </g>
 <g transform="translate(217, 196)" class="key keypos-30">
 <rect rx="6" ry="6" x="-29" y="-26" width="58" height="52" class="key"/>
-<text x="0" y="0" class="key tap">.</text>
+<text x="0" y="0" class="key tap">0</text>
 </g>
 <g transform="translate(279, 196)" class="key keypos-31">
 <rect rx="6" ry="6" x="-29" y="-26" width="58" height="52" class="key"/>
-<text x="0" y="0" class="key tap">0</text>
+<text x="0" y="0" class="key tap">.</text>
 </g>
 <g transform="translate(371, 196)" class="key keypos-32">
 <rect rx="6" ry="6" x="-29" y="-26" width="58" height="52" class="key"/>

@@ -10,7 +10,7 @@ Removing that line would make kanata grab every keyboard, including the Totem.
 - Combos from `config/combos.dtsi` (as on `master` since #7): F+J caps word, X+C copy, C+V paste (Omarchy's universal Super+C / Super+V, so they work in terminals too), X+C+V Omarchy clipboard manager, Z+X+C cut (Super+X), Z+X undo, V+B redo, Q+W Esc, U+I and O+' Enter, S+D+F and J+K+L Enter, and on the coding layer X+C `<` and C+V `>`.
 - Thumb keys as on the Totem: left Alt is Tab (hold: nav layer), Space is Space (hold: writing symbols), right Alt is Backspace (hold: coding symbols), right Ctrl holds the number layer (tap: number layer for the next key).
 - Nav layer: Omarchy window keys (close, float, scratchpad, fullscreen), Alt+Tab window switcher, workspaces 1-5 (hold: move the window there), sticky mods, arrows with hold for home/end/top/bottom, Backspace/Delete with hold for a whole word; right Alt opens the Omarchy menu, right Ctrl the app launcher.
-- Number layer: numpad on the left hand (`:` 7 8 9 `*`, 4 5 6 `+`, 1 2 3), Space is 0, left Alt is `.`, sticky mods on the right home row. Shift turns `*` into `/` and `+` into `-`.
+- Number layer: numpad on the left hand (`:` 7 8 9 `*`, 4 5 6 `+`, 1 2 3), left Alt is 0, Space is `.`, sticky mods on the right home row. Shift turns `*` into `/` and `+` into `-`.
 - Base layer tweaks: `'` sits where P was, P moves to the right pinky home key (with the GUI home row mod).
 - Shifted punctuation: shift `,` gives `;`, shift `.` gives `:`, `?` with shift gives `!`, ctrl+shift on `,` and `.` gives `<` and `>`, ctrl on `'` gives a backtick.
 

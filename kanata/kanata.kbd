@@ -18,7 +18,7 @@
   q    w    e    r    t    y    u    i    o    p    [
   a    s    d    f    g    h    j    k    l    ;    '
   z    x    c    v    b    n    m    ,    .    /    rsft
-  lalt ralt
+  lalt spc  ralt rctl
   lsft ret  bspc
 )
 
@@ -27,6 +27,11 @@
   t 280
   left  (q w e r t a s d f g z x c v b)
   right (y u i o p [ h j k l ; ' n m , . / rsft)   ;; physical keys, incl. the middle column
+)
+
+;; held Alt for the window switcher on the nav layer
+(defvirtualkeys
+  swap-alt lalt
 )
 
 (defalias
@@ -41,11 +46,44 @@
   ;; right pinky home is P (Totem layout), so ; moves to the comma key's shift
   p (tap-hold-release-keys $t $t p rmet $right)
 
-  ;; Thumb layer keys: hold = symbol layer, tap = Tab (left) / Backspace (right, like the Totem).
+  ;; Thumb keys, like the Totem's thumb row (TL_MID, TL_IN, TR_IN, TR_OUT):
+  ;;   left Alt  = Tab       | hold: nav layer
+  ;;   Space     = Space     | hold: writing symbols
+  ;;   right Alt = Backspace | hold: coding symbols
+  ;;   right Ctrl= one-shot number layer (next key) | hold: number layer
   ;; tap-hold-release: the layer only activates when another key is pressed and released while
-  ;; holding, so rolling Backspace into the next letter stays a tap.
-  wrt (tap-hold-release 200 200 tab (layer-while-held sym-write))
+  ;; holding, so rolling Space or Backspace into the next letter stays a tap.
+  ;; Releasing the nav key also lets go of the window switcher's Alt (see @swp).
+  nav (tap-hold-release 200 200 tab (multi (layer-while-held nav) (on-release release-vkey swap-alt)))
+  spw (tap-hold-release 200 200 spc (layer-while-held sym-write))
   cod (tap-hold-release 200 200 bspc (layer-while-held sym-code))
+  num (tap-hold-release 200 200 (one-shot-press 1500 (layer-while-held num)) (layer-while-held num))
+
+  ;; Nav layer (Totem nav): Omarchy window keys, tap = first, hold = second
+  wcl (tap-hold 200 200 M-w M-esc)      ;; close window       | system menu
+  wfl (tap-hold 200 200 M-t M-o)        ;; float/tile toggle  | pop out & pin
+  wsc (tap-hold 200 200 M-s M-A-s)      ;; scratchpad         | move window there
+  wfu (tap-hold 200 200 M-f M-A-f)      ;; fullscreen         | full width
+  ;; Alt+Tab swapper (zmk-tri-state): Alt stays down while the nav key is held,
+  ;; so tapping repeatedly cycles through windows; Shift+Tab next to it goes back.
+  swp (multi (on-press press-vkey swap-alt) tab)
+  ;; Arrows etc.: tap = key | hold = jump (start/end of line or document, delete word)
+  nlf (tap-hold 200 200 left home)
+  nrt (tap-hold 200 200 right end)
+  nup (tap-hold 200 200 up C-home)
+  ndn (tap-hold 200 200 down C-end)
+  nbs (tap-hold 200 200 bspc C-bspc)
+  ndl (tap-hold 200 200 del C-del)
+  ;; Workspaces: tap = go to workspace N | hold = move window there and follow
+  ws1 (tap-hold 200 200 M-1 M-S-1)
+  ws2 (tap-hold 200 200 M-2 M-S-2)
+  ws3 (tap-hold 200 200 M-3 M-S-3)
+  ws4 (tap-hold 200 200 M-4 M-S-4)
+  ws5 (tap-hold 200 200 M-5 M-S-5)
+
+  ;; Number layer morphs (Totem opdot / opdas)
+  opd (fork S-8 (unshift /) (lsft rsft))     ;; * | shift: /
+  ops (fork S-= (unshift min) (lsft rsft))   ;; + | shift: -
 
   ;; Sticky mods (ZMK &sk) for the symbol layers
   osg (one-shot 900 lmet)
@@ -73,13 +111,13 @@
 ;; Combos (Totem config/combos.dtsi)
 (defchordsv2
   ;; chords use physical keys: right-hand ones are one key to the right of their letter (wide mod)
-  (f k) @cw  50 all-released (sym-write sym-code)   ;; F + J
-  (x c) @xc  50 all-released (sym-write)   ;; base: copy     | coding layer: <
-  (c v) @cv  50 all-released (sym-write)   ;; base: paste    | coding layer: >
-  (x c v) M-C-v 50 all-released (sym-write sym-code)   ;; Omarchy clipboard manager
-  (z x c) M-x   50 all-released (sym-write sym-code)   ;; universal cut (Omarchy Super+X)
-  (z x) C-z  50 all-released (sym-write sym-code)
-  (v b) C-y  50 all-released (sym-write sym-code)
+  (f k) @cw  50 all-released (sym-write sym-code nav num)   ;; F + J
+  (x c) @xc  50 all-released (sym-write nav num)   ;; base: copy     | coding layer: <
+  (c v) @cv  50 all-released (sym-write nav num)   ;; base: paste    | coding layer: >
+  (x c v) M-C-v 50 all-released (sym-write sym-code nav num)   ;; Omarchy clipboard manager
+  (z x c) M-x   50 all-released (sym-write sym-code nav num)   ;; universal cut (Omarchy Super+X)
+  (z x) C-z  50 all-released (sym-write sym-code nav num)
+  (v b) C-y  50 all-released (sym-write sym-code nav num)
   (i o) ret  50 all-released ()   ;; U + I
   (p [) ret  50 all-released ()   ;; O + '
   (q w) esc  50 all-released ()
@@ -93,28 +131,50 @@
   q    w    e    r    t    XX   y    u    i    o    @sqt
   @a   @s   @d   @f   g    XX   h    @j   @k   @l   @p
   z    x    c    v    b    XX   n    m    @cma @dot @qex
-  @wrt @cod
+  @nav @spw @cod @num
   ;; training wheels off: Shift, Enter and Backspace do nothing. Use the home row
   ;; mods (F/J), the Enter combos and the right Alt tap instead. Guest mode turns kanata off.
   XX   XX   =
 )
 
-;; Writing symbols (Totem sym_type): left thumb, symbols on the right hand
+;; Writing symbols (Totem sym_type): hold Space, symbols on the right hand
 (deflayer sym-write
   _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    S-min =    S-3  S-5  grv
   @osg @osa @osc @oss _    _    min   S-=  S-2  S-7  /
   _    _    _    _    _    _    S-grv S-8  S-6  S-\  \
-  _    _
+  _    _    _    _
   _    _    _
 )
 
-;; Coding symbols (Totem sym_code): right thumb, symbols on the left hand
+;; Coding symbols (Totem sym_code): hold right Alt, symbols on the left hand
 (deflayer sym-code
   _    _    _    _    _    _    _    _    _    _    _    _
   S-4  S-[  S-7  S-]  S-;  _    _    _    _    _    _
   S-1  S-9  =    S-0  S-/  _    bspc @oss @osc @osa @osg
   /    [    min  ]    ;    _    del  _    _    _    _
-  _    _
+  _    _    _    _
+  _    _    _
+)
+
+;; Nav (Totem nav): hold left Alt. Window keys and workspaces left, arrows right.
+;; Right thumbs: right Alt = Omarchy menu, right Ctrl = app launcher.
+(deflayer nav
+  _    _    _    _    _    _    _    _    _    _    _    _
+  @wcl @wfl S-tab @swp @wsc _    pgup @nbs @nup @ndl prnt
+  @osg @osa @osc @oss @wfu _    pgdn @nlf @ndn @nrt _
+  @ws1 @ws2 @ws3 @ws4 @ws5 _    ins  tab  _    _    _
+  _    _    M-spc M-A-spc
+  _    _    _
+)
+
+;; Numbers (Totem numblock): hold right Ctrl, or tap it for one number.
+;; Numpad on the left hand, sticky mods on the right home row. Space = 0, left Alt = dot.
+(deflayer num
+  _    _    _    _    _    _    _    _    _    _    _    _
+  S-;  7    8    9    @opd _    _    _    _    _    _
+  _    4    5    6    @ops _    _    @oss @osc @osa @osg
+  _    1    2    3    _    _    _    _    _    _    _
+  .    0    _    _
   _    _    _
 )
